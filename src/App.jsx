@@ -80,7 +80,7 @@ function PosterImage({ name, alt }) {
         alt={alt}
         width={posterWidth}
         height={posterHeight}
-        className="h-auto w-full rounded-md shadow-2xl ring-1 ring-gray-900/10"
+        className="h-auto w-full rounded-md shadow-2xl"
       />
     </picture>
   )
@@ -172,23 +172,19 @@ function App() {
             <div className="mt-8 flow-root sm:mt-16">
               <div className="flex flex-col gap-12 lg:flex-row">
                 <div className="flex flex-col gap-4">
-                  <div className="rounded-xl bg-white/95 p-2 ring-1 ring-inset ring-gray-900/10 lg:rounded-2xl lg:p-4">
-                    <PosterImage
-                      name="flyer"
-                      alt="Imaginary Jam 2023 festival flyer from Made Up Production. Summer music festival with 12 bands, 2 days, and 3 stages, headlined by The Rolling Cobblestones."
-                    />
-                  </div>
+                  <PosterImage
+                    name="flyer"
+                    alt="Imaginary Jam 2023 festival flyer from Made Up Production. Summer music festival with 12 bands, 2 days, and 3 stages, headlined by The Rolling Cobblestones."
+                  />
                   <a download="flyer.pdf" href={flyerPdf} className={downloadLinkClassName}>
                     Download Flyer
                   </a>
                 </div>
                 <div className="flex flex-col gap-4">
-                  <div className="rounded-xl bg-white/95 p-2 ring-1 ring-inset ring-gray-900/10 lg:rounded-2xl lg:p-4">
-                    <PosterImage
-                      name="schedule"
-                      alt="Imaginary Jam Friday and Saturday set times for the Blue, Red, and Green stages."
-                    />
-                  </div>
+                  <PosterImage
+                    name="schedule"
+                    alt="Imaginary Jam Friday and Saturday set times for the Blue, Red, and Green stages."
+                  />
                   <a download="schedule.pdf" href={schedulePdf} className={downloadLinkClassName}>
                     Download Schedule
                   </a>
