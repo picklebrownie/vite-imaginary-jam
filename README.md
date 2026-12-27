@@ -1,6 +1,6 @@
 # Imaginary Jam
 
-Static Landing Page with downloadable documents and a cool animation of festival lights. This site is for the Imaginary Jam, a Made Up Production. 
+Static landing page with downloadable documents and a festival-lights animation. This site is for the Imaginary Jam, a Made Up Production.
 
 ### Demo
 
@@ -12,4 +12,11 @@ Get ready for a weekend of non-stop rock music at the biggest festival of the ye
 
 ## Getting Started
 
-This is a Vite project. To get started, clone the repo and run `npm install` to install the dependencies. Then run `npm run dev` to start the development server.
+This is a Vite project managed with pnpm. To get started, clone the repo and run `pnpm install` to install the dependencies. Then run `pnpm run dev` to start the development server.
+
+Useful scripts:
+
+- `pnpm run dev` starts the Vite dev server
+- `pnpm run build` creates a production build
+- `pnpm run preview` serves the production build locally
+- `pnpm run lint` runs ESLint, including accessibility checks

@@ -1,65 +1,130 @@
-.wrapper { 
-  height: 100%;
-  width: 100%;
-  left:0;
-  right: 0;
-  top: 0;
-  bottom: 0;
+@property --angle {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 90deg;
+}
+
+@property --rainbow-shift {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+html {
+  overflow-x: clip;
+  min-height: 100%;
+  min-height: 100lvh;
+  /* Fallback fill so a mobile toolbar resize or overscroll never reveals a white canvas. */
+  background-color: #22d3ee;
+  background-image: linear-gradient(
+    124deg,
+    #facc15,
+    #4ade80,
+    #22d3ee,
+    #2563eb,
+    #a855f7,
+    #ec4899,
+    #fb7185,
+    #f97316,
+    #facc15
+  );
+  background-size: 280% 280%;
+  background-repeat: no-repeat;
+}
+
+body {
+  min-height: 100%;
+  min-height: 100lvh;
+  background: transparent;
+}
+
+.wrapper {
   position: fixed;
-  background: linear-gradient(124deg, 
-  #facc15, 
-  #4ade80, 
-  #22d3ee, 
-  #2563eb, 
-  #a855f7, 
-  #ec4899,
-  #fb7185, 
-  #f97316);
-  background-size: 1800% 1800%;
+  top: 0;
+  right: 0;
+  left: 0;
+  /* Extend past the large viewport so the rainbow still covers the screen when the mobile toolbar hides. */
+  bottom: -25vh;
+  width: auto;
+  height: auto;
+  min-height: 100lvh;
+  --rainbow-shift: 0;
+  background-image: linear-gradient(
+    124deg,
+    #facc15,
+    #4ade80,
+    #22d3ee,
+    #2563eb,
+    #a855f7,
+    #ec4899,
+    #fb7185,
+    #f97316,
+    #facc15
+  );
+  background-size: 280% 280%;
+  /* Pan both axes so the 124deg wash travels through yellow and orange, not just blue/purple. */
+  background-position: calc(var(--rainbow-shift) * 1%) calc(var(--rainbow-shift) * 1%);
+  background-repeat: no-repeat;
   z-index: -10;
-
-  -webkit-animation: rainbow 18s ease infinite;
-  -z-animation: rainbow 18s ease infinite;
-  -o-animation: rainbow 18s ease infinite;
-    animation: rainbow 18s ease infinite;
+  animation: rainbow 16s linear infinite;
 }
 
-@-webkit-keyframes rainbow {
-    0%{background-position:0% 82%}
-    50%{background-position:100% 19%}
-    100%{background-position:0% 82%}
-}
-@-moz-keyframes rainbow {
-    0%{background-position:0% 82%}
-    50%{background-position:100% 19%}
-    100%{background-position:0% 82%}
-}
-@-o-keyframes rainbow {
-    0%{background-position:0% 82%}
-    50%{background-position:100% 19%}
-    100%{background-position:0% 82%}
-}
-@keyframes rainbow { 
-    0%{background-position:0% 82%}
-    50%{background-position:100% 19%}
-    100%{background-position:0% 82%}
+@keyframes rainbow {
+  0% {
+    --rainbow-shift: 0;
+  }
+  50% {
+    --rainbow-shift: 100;
+  }
+  100% {
+    --rainbow-shift: 0;
+  }
 }
 
 .ray {
-  clip-path:polygon(0% 45%, 100% 0%, 100% 100%, 0% 55%);
-  transition: 4s;
-transform: translateY(50%) translateX(50%) rotate(var(--angle)) translateY(-50%) translateX(-50%) translateY(50%) scaleX(-1); 
+  clip-path: polygon(0% 45%, 100% 0%, 100% 100%, 0% 55%);
+  transform: translateY(50%) translateX(50%) rotate(var(--angle)) translateY(-50%)
+    translateX(-50%) translateY(50%) scaleX(-1);
   position: fixed;
   bottom: -5rem;
   width: 100vh;
   height: 100px;
-  background: linear-gradient(0.25turn,rgba(229,229,229,0.5), rgba(250,250,250,0));
+  background: linear-gradient(0.25turn, rgba(229, 229, 229, 0.5), rgba(250, 250, 250, 0));
   z-index: -9;
 }
 
-.light1, .light2, .light3, .light4 {
-  animation-timing-function: ease;
+.light1,
+.light2,
+.light3,
+.light4 {
+  animation-timing-function: linear;
   animation-iteration-count: infinite;
+}
+
+.light1 {
+  --angle: 85deg;
+  animation-duration: 10s;
+  animation-name: wave1;
+}
+
+.light2 {
+  --angle: 70deg;
+  animation-duration: 10s;
+  animation-name: wave2;
+}
+
+.light3 {
+  --angle: 110deg;
+  visibility: hidden;
+  animation-duration: 10s;
+  animation-name: wave3;
+}
+
+.light4 {
+  --angle: 95deg;
+  visibility: hidden;
+  animation-duration: 10s;
+  animation-name: wave4;
 }
 
 .light1 > .ray {
@@ -70,115 +135,133 @@ transform: translateY(50%) translateX(50%) rotate(var(--angle)) translateY(-50%)
   left: -70vh;
 }
 
-.light3 {
-  visibility: hidden;
-}
-
-.light4 {
-  visibility: hidden;
-}
-
 @media (min-width: 769px) {
   .ray {
-    clip-path:polygon(0% 45%, 100% 0%, 100% 100%, 0% 55%);
-    transition: 4s;
-  transform: translateY(50%) translateX(50%) rotate(var(--angle)) translateY(-50%) translateX(-50%) translateY(50%) scaleX(-.75); 
+    clip-path: polygon(0% 45%, 100% 0%, 100% 100%, 0% 55%);
+    transform: translateY(50%) translateX(50%) rotate(var(--angle)) translateY(-50%)
+      translateX(-50%) translateY(50%) scaleX(-0.75);
     position: fixed;
     bottom: -30rem;
     width: 100vw;
     height: 100px;
-    background: linear-gradient(0.25turn,rgba(229,229,229,0.5), rgba(250,250,250,0));
+    background: linear-gradient(0.25turn, rgba(229, 229, 229, 0.5), rgba(250, 250, 250, 0));
     z-index: -9;
   }
 
   .light1 > .ray {
     left: -80%;
   }
-  
+
   .light2 > .ray {
     left: -78%;
   }
-  
+
   .light3 > .ray {
     visibility: visible;
     left: -22%;
   }
-  
+
   .light4 > .ray {
     visibility: visible;
     left: -20%;
   }
 }
 
-
-.light1 {
-  animation-duration: 10s;
-  animation-name: wave1;
-}
-
-.light2 {
-  animation-duration: 10s;
-  animation-name: wave2;
-}
-
-.light3 {
-  animation-duration: 10s;
-  animation-name: wave3;
-}
-
-.light4 {
-  animation-duration: 10s;
-  animation-name: wave4;
-}
-
-
 @keyframes wave1 {
-  0% {
+  0%,
+  100% {
     --angle: 85deg;
   }
-  50% {
+  33% {
     --angle: 75deg;
   }
-  100% {
+  66% {
     --angle: 105deg;
   }
 }
 
 @keyframes wave2 {
-  0% {
+  0%,
+  100% {
     --angle: 70deg;
   }
-  
-  50% {
+  33% {
     --angle: 125deg;
   }
-  100% {
+  66% {
     --angle: 85deg;
   }
 }
 
 @keyframes wave3 {
-  0% {
+  0%,
+  100% {
     --angle: 110deg;
   }
-  
-  50% {
+  33% {
     --angle: 55deg;
   }
-  100% {
+  66% {
     --angle: 95deg;
   }
 }
 
 @keyframes wave4 {
-  0% {
+  0%,
+  100% {
     --angle: 95deg;
   }
-  
-  50% {
+  33% {
     --angle: 105deg;
   }
-  100% {
+  66% {
     --angle: 75deg;
+  }
+}
+
+.frost-card {
+  position: relative;
+  isolation: isolate;
+}
+
+.frost-card__wash {
+  position: absolute;
+  /* Keep the wash inside the viewport so it cannot widen the mobile page. */
+  inset: -3.25rem -1.25rem;
+  z-index: -1;
+  pointer-events: none;
+  background: rgb(255 255 255 / 0.09);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  /* Fade the wash and blur at the rim so the panel dissolves into the rainbow. */
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0, #000 3rem, #000 calc(100% - 3rem), transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 3.75rem, #000 calc(100% - 3.75rem), transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0, #000 3rem, #000 calc(100% - 3rem), transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 3.75rem, #000 calc(100% - 3.75rem), transparent 100%);
+  mask-composite: intersect;
+}
+
+@media (min-width: 768px) {
+  .frost-card__wash {
+    inset: -4rem -3.5rem;
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0, #000 5.25rem, #000 calc(100% - 5.25rem), transparent 100%),
+      linear-gradient(to bottom, transparent 0, #000 4.5rem, #000 calc(100% - 4.5rem), transparent 100%);
+    mask-image:
+      linear-gradient(to right, transparent 0, #000 5.25rem, #000 calc(100% - 5.25rem), transparent 100%),
+      linear-gradient(to bottom, transparent 0, #000 4.5rem, #000 calc(100% - 4.5rem), transparent 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrapper,
+  .light1,
+  .light2,
+  .light3,
+  .light4 {
+    animation: none;
   }
 }
