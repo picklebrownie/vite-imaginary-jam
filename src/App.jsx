@@ -53,7 +53,7 @@ function App() {
                   <a download="" href={flyer} className="self-center">
                     <button
                       type="button"
-                      className="rounded-md bg-gray-900/5 px-3.5 py-2.5 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-900/10"
+                      className="rounded-md bg-gray-900/5 px-3.5 py-2.5 text-sm font-semibold text-gray-900 shadow-xs ring-1 ring-inset ring-gray-900/10"
                     >
                       Download Flyer
                     </button>
@@ -70,7 +70,7 @@ function App() {
                   <a download="" href={schedule} className="self-center">
                     <button
                       type="button"
-                      className="rounded-md bg-gray-900/5 px-3.5 py-2.5 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-900/10"
+                      className="rounded-md bg-gray-900/5 px-3.5 py-2.5 text-sm font-semibold text-gray-900 shadow-xs ring-1 ring-inset ring-gray-900/10"
                     >
                       Download Schedule
                     </button></a>
@@ -80,7 +80,7 @@ function App() {
           </div>
         </div>
       </div>
-      <footer className="bg-gradient-to-b from-transparent to-slate-300">
+      <footer className="bg-linear-to-b from-transparent to-slate-300">
         <div className="mx-auto px-12 py-12 md:flex md:items-center md:justify-between lg:px-12 xl:px-24">
           <div className="flex justify-center space-x-6 md:order-2">
             <a key="Facebook" href="#" className="text-gray-800 hover:text-blue-600">
