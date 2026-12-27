@@ -152,7 +152,7 @@ function App() {
       <main className="relative isolate py-12">
         <div className="py-8 sm:py-16 lg:pb-40">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
-            <div className="mx-auto max-w-5xl rounded-2xl bg-white/95 px-6 py-8 text-center shadow-xs ring-1 ring-gray-900/10 sm:px-10">
+            <div className="mx-auto max-w-5xl rounded-2xl bg-white/50 px-6 py-8 text-center shadow-xs ring-1 ring-white/40 backdrop-blur-md sm:px-10">
               <h1 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl">
                 <span className="font-moonrock">JAM</span> with us.
               </h1>
@@ -186,7 +186,7 @@ function App() {
                 </div>
               </div>
             </div>
-            <div className="mx-auto mt-12 max-w-5xl rounded-2xl bg-white/95 px-6 py-8 shadow-xs ring-1 ring-gray-900/10 sm:px-10">
+            <div className="mx-auto mt-12 max-w-5xl rounded-2xl bg-white/50 px-6 py-8 shadow-xs ring-1 ring-white/40 backdrop-blur-md sm:px-10">
               <h2 className="text-2xl font-bold tracking-tight text-gray-900">Festival details</h2>
               <p className="mt-4 text-base leading-7 text-gray-900">
                 Made Up Production presents Imaginary Jam, a summer music festival that exists only in our minds. The 2023 edition features 12 bands across 2 days and 3 stages. The flyer lineup is The White Stragglers, Arctic Moneysavers, Disco Infernals, Regal Princes, Imagine Dazzlers, The Rolling Cobblestones, Fleetfooted Macks, The Killer B&apos;s, Subzero Plays, Radio Ghosts, The Blue Oyster Shells, and Metallicats.

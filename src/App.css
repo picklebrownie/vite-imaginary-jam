@@ -4,6 +4,12 @@
   initial-value: 90deg;
 }
 
+@property --rainbow-shift {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
 .wrapper {
   height: 100%;
   width: 100%;
@@ -12,7 +18,8 @@
   top: 0;
   bottom: 0;
   position: fixed;
-  background: linear-gradient(
+  --rainbow-shift: 0;
+  background-image: linear-gradient(
     124deg,
     #facc15,
     #4ade80,
@@ -21,22 +28,26 @@
     #a855f7,
     #ec4899,
     #fb7185,
-    #f97316
+    #f97316,
+    #facc15
   );
-  background-size: 1800% 1800%;
+  background-size: 280% 280%;
+  /* Pan both axes so the 124deg wash travels through yellow and orange, not just blue/purple. */
+  background-position: calc(var(--rainbow-shift) * 1%) calc(var(--rainbow-shift) * 1%);
+  background-repeat: no-repeat;
   z-index: -10;
-  animation: rainbow 18s ease infinite;
+  animation: rainbow 16s linear infinite;
 }
 
 @keyframes rainbow {
   0% {
-    background-position: 0% 82%;
+    --rainbow-shift: 0;
   }
   50% {
-    background-position: 100% 19%;
+    --rainbow-shift: 100;
   }
   100% {
-    background-position: 0% 82%;
+    --rainbow-shift: 0;
   }
 }
 
@@ -56,7 +67,7 @@
 .light2,
 .light3,
 .light4 {
-  animation-timing-function: ease;
+  animation-timing-function: linear;
   animation-iteration-count: infinite;
 }
 
@@ -127,49 +138,53 @@
 }
 
 @keyframes wave1 {
-  0% {
+  0%,
+  100% {
     --angle: 85deg;
   }
-  50% {
+  33% {
     --angle: 75deg;
   }
-  100% {
+  66% {
     --angle: 105deg;
   }
 }
 
 @keyframes wave2 {
-  0% {
+  0%,
+  100% {
     --angle: 70deg;
   }
-  50% {
+  33% {
     --angle: 125deg;
   }
-  100% {
+  66% {
     --angle: 85deg;
   }
 }
 
 @keyframes wave3 {
-  0% {
+  0%,
+  100% {
     --angle: 110deg;
   }
-  50% {
+  33% {
     --angle: 55deg;
   }
-  100% {
+  66% {
     --angle: 95deg;
   }
 }
 
 @keyframes wave4 {
-  0% {
+  0%,
+  100% {
     --angle: 95deg;
   }
-  50% {
+  33% {
     --angle: 105deg;
   }
-  100% {
+  66% {
     --angle: 75deg;
   }
 }
