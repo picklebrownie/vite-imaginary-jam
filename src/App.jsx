@@ -89,21 +89,21 @@ function PosterImage({ name, alt }) {
 function DaySchedule({ day, stages }) {
   return (
     <section aria-labelledby={`${day.toLowerCase()}-heading`} className="min-w-0 flex-1">
-      <h3 id={`${day.toLowerCase()}-heading`} className="text-xl font-semibold text-gray-900">
+      <h3 id={`${day.toLowerCase()}-heading`} className="text-xl font-semibold text-gray-950">
         {day}
       </h3>
       <div className="mt-4 space-y-6">
         {stages.map((stage) => (
           <div key={`${day}-${stage.stage}`}>
-            <h4 className="text-sm font-semibold uppercase tracking-wide text-gray-800">
+            <h4 className="text-sm font-semibold uppercase tracking-wide text-gray-950">
               {stage.stage}
             </h4>
-            <table className="mt-2 w-full text-left text-sm text-gray-900">
+            <table className="mt-2 w-full text-left text-sm text-gray-950">
               <caption className="sr-only">
                 {day} {stage.stage} set times
               </caption>
               <thead>
-                <tr className="border-b border-gray-300">
+                <tr className="border-b border-gray-950/25">
                   <th scope="col" className="py-1 pr-4 font-semibold">
                     Time
                   </th>
@@ -114,7 +114,7 @@ function DaySchedule({ day, stages }) {
               </thead>
               <tbody>
                 {stage.sets.map(([time, artist]) => (
-                  <tr key={`${day}-${stage.stage}-${time}`} className="border-b border-gray-200">
+                  <tr key={`${day}-${stage.stage}-${time}`} className="border-b border-gray-950/15">
                     <td className="py-1 pr-4 whitespace-nowrap">{time}</td>
                     <td className="py-1">{artist}</td>
                   </tr>
@@ -152,11 +152,11 @@ function App() {
       <main className="relative isolate py-12">
         <div className="py-8 sm:py-16 lg:pb-40">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
-            <div className="mx-auto max-w-5xl rounded-2xl bg-white/50 px-6 py-8 text-center shadow-xs ring-1 ring-white/40 backdrop-blur-md sm:px-10">
-              <h1 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl">
+            <div className="mx-auto max-w-5xl rounded-2xl bg-white/9 px-6 py-8 text-center shadow-xs ring-1 ring-gray-950/15 backdrop-blur-md sm:px-10">
+              <h1 className="text-4xl font-bold tracking-tight text-gray-950 sm:text-6xl">
                 <span className="font-moonrock">JAM</span> with us.
               </h1>
-              <p className="mt-6 text-lg leading-8 text-gray-900">
+              <p className="mt-6 text-lg leading-8 text-gray-950">
                 Get ready for a weekend of non-stop rock music at the biggest festival of the year! With three stages and over a dozen bands performing, you&apos;ll experience the best in classic rock, heavy metal, and more. Whether you&apos;re a fan of progressive rock, psychedelic rock, or electronic, there&apos;s something for everyone at this festival. Don&apos;t miss out on the chance to be a part of the ultimate rock experience, complete with food, drinks, and merchandise. Get ready to rock out at the festival of a lifetime!
               </p>
             </div>
@@ -186,9 +186,9 @@ function App() {
                 </div>
               </div>
             </div>
-            <div className="mx-auto mt-12 max-w-5xl rounded-2xl bg-white/50 px-6 py-8 shadow-xs ring-1 ring-white/40 backdrop-blur-md sm:px-10">
-              <h2 className="text-2xl font-bold tracking-tight text-gray-900">Festival details</h2>
-              <p className="mt-4 text-base leading-7 text-gray-900">
+            <div className="mx-auto mt-12 max-w-5xl rounded-2xl bg-white/9 px-6 py-8 shadow-xs ring-1 ring-gray-950/15 backdrop-blur-md sm:px-10">
+              <h2 className="text-2xl font-bold tracking-tight text-gray-950">Festival details</h2>
+              <p className="mt-4 text-base leading-7 text-gray-950">
                 Made Up Production presents Imaginary Jam, a summer music festival that exists only in our minds. The 2023 edition features 12 bands across 2 days and 3 stages. The flyer lineup is The White Stragglers, Arctic Moneysavers, Disco Infernals, Regal Princes, Imagine Dazzlers, The Rolling Cobblestones, Fleetfooted Macks, The Killer B&apos;s, Subzero Plays, Radio Ghosts, The Blue Oyster Shells, and Metallicats.
               </p>
               <div className="mt-8 flex flex-col gap-10 lg:flex-row">
