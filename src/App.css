@@ -10,14 +10,44 @@
   initial-value: 0;
 }
 
+html {
+  overflow-x: clip;
+  min-height: 100%;
+  min-height: 100lvh;
+  /* Fallback fill so a mobile toolbar resize or overscroll never reveals a white canvas. */
+  background-color: #22d3ee;
+  background-image: linear-gradient(
+    124deg,
+    #facc15,
+    #4ade80,
+    #22d3ee,
+    #2563eb,
+    #a855f7,
+    #ec4899,
+    #fb7185,
+    #f97316,
+    #facc15
+  );
+  background-size: 280% 280%;
+  background-repeat: no-repeat;
+}
+
+body {
+  min-height: 100%;
+  min-height: 100lvh;
+  background: transparent;
+}
+
 .wrapper {
-  height: 100%;
-  width: 100%;
-  left: 0;
-  right: 0;
-  top: 0;
-  bottom: 0;
   position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  /* Extend past the large viewport so the rainbow still covers the screen when the mobile toolbar hides. */
+  bottom: -25vh;
+  width: auto;
+  height: auto;
+  min-height: 100lvh;
   --rainbow-shift: 0;
   background-image: linear-gradient(
     124deg,
@@ -196,7 +226,8 @@
 
 .frost-card__wash {
   position: absolute;
-  inset: -3.25rem -2.75rem;
+  /* Keep the wash inside the viewport so it cannot widen the mobile page. */
+  inset: -3.25rem -1.25rem;
   z-index: -1;
   pointer-events: none;
   background: rgb(255 255 255 / 0.09);
@@ -204,11 +235,11 @@
   backdrop-filter: blur(12px);
   /* Fade the wash and blur at the rim so the panel dissolves into the rainbow. */
   -webkit-mask-image:
-    linear-gradient(to right, transparent 0, #000 4.25rem, #000 calc(100% - 4.25rem), transparent 100%),
+    linear-gradient(to right, transparent 0, #000 3rem, #000 calc(100% - 3rem), transparent 100%),
     linear-gradient(to bottom, transparent 0, #000 3.75rem, #000 calc(100% - 3.75rem), transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to right, transparent 0, #000 4.25rem, #000 calc(100% - 4.25rem), transparent 100%),
+    linear-gradient(to right, transparent 0, #000 3rem, #000 calc(100% - 3rem), transparent 100%),
     linear-gradient(to bottom, transparent 0, #000 3.75rem, #000 calc(100% - 3.75rem), transparent 100%);
   mask-composite: intersect;
 }
